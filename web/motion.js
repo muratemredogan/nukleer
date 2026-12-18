@@ -48,7 +48,12 @@ export function setupMotion(){
     if(reduced.matches)return
     tint.style.opacity=amount.toFixed(3)
     glow.style.opacity=ease(clamp(1-Math.abs(points[2]-h*.32)/(h*1.1))).toFixed(3)
-    if(y<1.5*h)sky.style.transform='translate3d(0,'+Math.max(0,y)*.14+'px,0)'
+    if(y<1.5*h&&!CSS.supports('animation-timeline: view()')){
+      const fraction=clamp(y/h)
+      sky.style.transform='scale('+(1+.06*fraction)+')'
+      $('h1').style.transform='translateY('+(-32*fraction)+'px)'
+      $('h1').style.opacity=1-fraction
+    }
   }
   function requestDraw(){
     if(!frame)frame=requestAnimationFrame(draw)
@@ -74,8 +79,8 @@ export function setupMotion(){
     }
   })
   const elements=document.querySelectorAll('.directory a,.block>.label,.block>h2,.split>*,'+
-    '#facts article,.conclusion,.method,#chapters button,#chapter section,.chartGrid>div,.model,.lab,'+
-    '#phases details,.steps article,.search,footer p,footer .button,footer .phone')
+    '.method,#chapters button,#chapter section,.model,.lab,'+
+    '.steps article,.search,footer p,footer .button,footer .phone')
   function preference(){
     entrances.disconnect()
     for(const anim of running.values())anim.cancel()
@@ -88,6 +93,8 @@ export function setupMotion(){
     if(reduced.matches){
       orbit?.pauseAnimations()
       sky.style.transform='none'
+      $('h1').style.removeProperty('transform')
+      $('h1').style.removeProperty('opacity')
       tint.style.opacity='0'
       glow.style.opacity='0'
     }else{

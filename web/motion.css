@@ -117,7 +117,7 @@ summary:after{display:grid;place-items:center;min-width:44px;height:44px}
 }
 
 .noteRef{justify-content:center;font-weight:750;color:var(--teal)}
-.interactive .examples,html:not(.interactive) :is(.model,#inputs,#results,#reset,#tabs,#menu,#sendYear,#curve,#year,#expand,#timeline,.labtop+p,.rail,#chapters){display:none}
+.interactive .examples,html:not(.interactive) :is(.model,#inputs,#results,#reset,#tabs,#sendYear,#year,#expand,#timeline,.labtop+p,#chapters){display:none}
 html:not(.interactive) :is(.reader,.chartGrid,.workspace){display:block}
 html:not(.interactive) header{background:var(--night)}
 html:not(.interactive) #refs article:target{background:#d6fff4}

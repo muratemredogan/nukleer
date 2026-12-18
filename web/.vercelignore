@@ -1,0 +1,6 @@
+.env*
+.git*
+.vercel
+*.md
+*.xlsx
+*.pdf
